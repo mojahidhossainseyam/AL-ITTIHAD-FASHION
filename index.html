@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AL ITTIHAD FASHION</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="homeLink">AL ITTIHAD FASHION</a>
+  <nav><button class="navbtn active" data-view="shop">শপ</button><button class="navbtn" data-view="admin">অ্যাডমিন</button><button class="navbtn" data-view="orders">অর্ডার</button></nav>
+  <span id="authState" class="muted">অ্যাডমিন লগইন করা নেই</span>
+</header>
+<main>
+  <section id="shopView" class="view">
+    <div class="hero"><div><p class="eyebrow">WELCOME TO OUR STORE</p><h1>পছন্দের পণ্য, সহজে অর্ডার</h1><p>পণ্য দেখুন, ভ্যারিয়েশন বাছুন এবং ক্যাশ অন ডেলিভারিতে অর্ডার করুন।</p></div></div>
+    <div class="sectionhead"><h2>আমাদের পণ্য</h2><input id="searchBox" placeholder="পণ্য খুঁজুন..."></div>
+    <div id="productGrid" class="grid"></div>
+  </section>
+
+  <section id="adminView" class="view hidden">
+    <div class="sectionhead"><h2>অ্যাডমিন প্যানেল</h2><button id="logoutBtn" class="secondary hidden">লগআউট</button></div>
+    <div id="loginPanel" class="panel narrow">
+      <h3>অ্যাডমিন লগইন</h3><p class="muted">Supabase-এ তৈরি করা অ্যাডমিন ইমেইল ও পাসওয়ার্ড ব্যবহার করুন।</p>
+      <label>ইমেইল<input id="adminEmail" type="email" autocomplete="username"></label>
+      <label>পাসওয়ার্ড<input id="adminPassword" type="password" autocomplete="current-password"></label>
+      <button id="loginBtn">লগইন</button><p id="loginMsg" class="message"></p>
+    </div>
+    <div id="productAdmin" class="hidden">
+      <div class="panel">
+        <h3 id="formTitle">নতুন পণ্য যোগ করুন</h3>
+        <form id="productForm">
+          <input id="productId" type="hidden">
+          <div class="formgrid">
+            <label>পণ্যের নাম *<input id="pName" required placeholder="যেমন: স্মার্ট কেটলি"></label>
+            <label>ক্যাটাগরি<input id="pCategory" placeholder="যেমন: Electronics"></label>
+            <label>ব্র্যান্ড<input id="pBrand" placeholder="ব্র্যান্ডের নাম"></label>
+            <label>উপাদান / ফ্যাব্রিক<input id="pMaterial" placeholder="যেমন: গ্লাস, কটন, স্টিল"></label>
+            <label>মূল মূল্য (৳) *<input id="pPrice" type="number" min="0" required></label>
+            <label>বিক্রয় মূল্য (৳) *<input id="pSale" type="number" min="0" required></label>
+            <label>মোট স্টক<input id="pStock" type="number" min="0" value="0"></label>
+            <label>SKU / কোড<input id="pSku" placeholder="SKU-001"></label>
+          </div>
+          <label>পণ্যের ছবি (মোবাইল গ্যালারি বা ফাইল)<input id="pImage" type="file" accept="image/*"></label>
+          <div id="currentImage" class="muted small"></div>
+          <h4>কাস্টম ভ্যারিয়েশন / বৈশিষ্ট্য</h4>
+          <p class="muted small">যেমন Size: M, L, XL অথবা Weight: 250g, 500g, 1kg। একাধিক লাইন যোগ করুন।</p>
+          <div id="attributeRows"></div>
+          <button type="button" id="addAttribute" class="secondary">＋ বৈশিষ্ট্য যোগ করুন</button>
+          <label>বিস্তারিত বিবরণ<textarea id="pDescription" rows="4"></textarea></label>
+          <div class="actions"><button type="submit">পণ্য সংরক্ষণ</button><button type="button" id="resetForm" class="secondary">ফর্ম পরিষ্কার</button></div>
+          <p id="saveMsg" class="message"></p>
+        </form>
+      </div>
+      <div class="sectionhead"><h2>পণ্যের তালিকা</h2></div><div id="adminProductList" class="adminlist"></div>
+    </div>
+  </section>
+
+  <section id="ordersView" class="view hidden">
+    <div class="sectionhead"><h2>অর্ডার ম্যানেজমেন্ট</h2></div>
+    <div id="ordersLoginHint" class="panel">অর্ডার দেখতে অ্যাডমিন হিসেবে লগইন করুন।</div>
+    <div id="ordersList" class="adminlist"></div>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+<footer>© <span id="year"></span> AL ITTIHAD FASHION · Secure store starter</footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
